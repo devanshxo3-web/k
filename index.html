@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine Surprise</title>
+<style>
+body{
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff4d6d,#ff85a2);
+    color:white;
+    text-align:center;
+}
+
+.container{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:80%;
+}
+
+h1{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:20px;
+    margin:15px 0;
+}
+
+button{
+    padding:15px 35px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4d6d;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ffe6ec;
+}
+
+.heart{
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:red;
+    transform:rotate(45deg);
+    animation:float 6s linear infinite;
+}
+
+.heart:before,
+.heart:after{
+    content:"";
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:red;
+    border-radius:50%;
+}
+
+.heart:before{
+    top:-10px;
+    left:0;
+}
+
+.heart:after{
+    left:-10px;
+    top:0;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) rotate(45deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-800px) rotate(45deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>Happy Valentine Day</h1>
+
+    <p>
+        From the day u came into my life everything feels brighter  
+        Even with distance between us u are still the one who makes me smile  
+        I really like u and I feel something special for u  
+    </p>
+
+    <p>
+        I would love to take u on a beautiful date  
+        Will u go out on a date with me  
+    </p>
+
+    <p>
+        And after that date I want to ask from my heart  
+        Will u be my girlfriend  
+    </p>
+
+    <p>
+        No matter the distance my feelings for u are real  
+        I want u in my life and I want to be urs  
+    </p>
+
+    <button onclick="showMessage()">Click Here</button>
+</div>
+
+<script>
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+
+setInterval(createHeart,300);
+
+function showMessage(){
+    alert("If u say yes this will be the best Valentine of my life");
+}
+</script>
+
+</body>
+</html>
